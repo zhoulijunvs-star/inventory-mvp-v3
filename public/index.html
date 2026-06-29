@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弱电进销存 MySQL 版</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>弱电进销存系统 V3 · MySQL版</h1>
+      <p>支持物料管理、编辑、采购入库、项目领料、库存流水、低库存提醒</p>
+    </header>
+
+    <section class="grid two">
+      <div class="card">
+        <h2 id="material-form-title">新增物料</h2>
+        <form id="material-form">
+          <input type="hidden" name="id" />
+          <input name="name" placeholder="物料名称" required />
+          <input name="category" placeholder="分类" required />
+          <input name="sku" placeholder="SKU/编号" required />
+          <input name="unit" placeholder="单位，如 个/箱/台" required />
+          <input name="minStock" type="number" min="0" step="0.01" placeholder="低库存阈值" required />
+          <div class="button-row">
+            <button type="submit">保存物料</button>
+            <button type="button" id="cancel-edit" class="secondary hidden">取消编辑</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>筛选物料</h2>
+        <form id="filter-form">
+          <input name="keyword" placeholder="关键词" />
+          <input name="category" placeholder="分类" />
+          <button type="submit">查询</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>采购入库</h2>
+        <form id="stock-in-form">
+          <select name="materialId" required></select>
+          <input name="quantity" type="number" min="0.01" step="0.01" placeholder="入库数量" required />
+          <input name="note" placeholder="备注" />
+          <button type="submit">登记入库</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>项目领料</h2>
+        <form id="stock-out-form">
+          <select name="materialId" required></select>
+          <input name="projectName" placeholder="项目名称" required />
+          <input name="quantity" type="number" min="0.01" step="0.01" placeholder="出库数量" required />
+          <input name="note" placeholder="备注" />
+          <button type="submit">登记出库</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>低库存提醒</h2>
+      <div id="alerts" class="alerts"></div>
+    </section>
+
+    <section class="card">
+      <h2>物料列表</h2>
+      <div id="materials"></div>
+    </section>
+
+    <section class="card">
+      <h2>库存流水</h2>
+      <form id="movement-filter-form" class="inline-form">
+        <input name="keyword" placeholder="关键词" />
+        <select name="type">
+          <option value="">全部类型</option>
+          <option value="stock_in">入库</option>
+          <option value="stock_out">出库</option>
+        </select>
+        <input name="project" placeholder="项目名称" />
+        <button type="submit">筛选流水</button>
+      </form>
+      <div id="movements"></div>
+    </section>
+
+    <div id="message" class="message"></div>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
